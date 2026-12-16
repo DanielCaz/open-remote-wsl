@@ -3,13 +3,13 @@
   "displayName": "Open Remote - WSL",
   "description": "Open any folder in the Windows Subsystem for Linux (WSL).",
   "version": "0.0.5",
-  "publisher": "jeanp413",
+  "publisher": "DanielCaz",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jeanp413/open-remote-wsl.git"
+    "url": "https://github.com/DanielCaz/open-remote-wsl.git"
   },
   "bugs": {
-    "url": "https://github.com/jeanp413/open-remote-wsl/issues"
+    "url": "https://github.com/DanielCaz/open-remote-wsl/issues"
   },
   "icon": "resources/icon.png",
   "engines": {
