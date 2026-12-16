@@ -6,7 +6,7 @@ build/**
 docs/**
 .gitignore
 tsconfig.json
-yarn.lock
+bun.lock
 .eslintignore
 .eslintrc.json
 .gitpod.yml

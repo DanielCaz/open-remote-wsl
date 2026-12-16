@@ -8,18 +8,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 18
+
+      - uses: oven-sh/setup-bun@v2
 
       - name: Install dependencies
         run: |
-          yarn install --frozen-lockfile
+          bun ci
 
       - name: Package extension
         id: package_vsix
         run: |
-          yarn package
+          bun package
           echo ::set-output name=vsix_path::$(ls *.vsix)
 
           version=$(jq --raw-output '.version' package.json)
@@ -38,15 +37,3 @@ jobs:
           tag_name: v${{ steps.package_vsix.outputs.version }}
           token: ${{ secrets.GITHUB_TOKEN }}
           files: ${{ steps.package_vsix.outputs.vsix_path }}
-
-      # - name: Publish to MS Marketplace
-      #   run: |
-      #     npx vsce publish --packagePath ${{ steps.package_vsix.outputs.vsix_path }}
-      #   env:
-      #     VSCE_PAT: ${{ secrets.VSCE_PAT }}
-
-      - name: Publish to Open VSX Registry
-        run: |
-          npx ovsx publish --packagePath ${{ steps.package_vsix.outputs.vsix_path }}
-        env:
-          OVSX_PAT: ${{ secrets.OPEN_VSX_PAT }}
