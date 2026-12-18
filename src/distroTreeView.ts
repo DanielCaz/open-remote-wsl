@@ -2,48 +2,81 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import { RemoteLocationHistory } from './remoteLocationHistory';
 import { Disposable } from './common/disposable';
-import { openRemoteWSLWindow, openRemoteWSLLocationWindow, promptInstallNewWSLDistro, deleteWSLDistro, setDefaultWSLDistro } from './commands';
+import {
+    openRemoteWSLWindow,
+    openRemoteWSLLocationWindow,
+    promptInstallNewWSLDistro,
+    deleteWSLDistro,
+    setDefaultWSLDistro,
+} from './commands';
 import { WSLManager } from './wsl/wslManager';
 
 class DistroItem {
     constructor(
         public name: string,
         public isDefault: boolean,
-        public locations: string[]
-    ) {
-    }
+        public locations: string[],
+    ) {}
 }
 
 class DistroLocationItem {
     constructor(
         public path: string,
-        public name: string
-    ) {
-    }
+        public name: string,
+    ) {}
 }
 
 type DataTreeItem = DistroItem | DistroLocationItem;
 
 export class DistroTreeDataProvider extends Disposable implements vscode.TreeDataProvider<DataTreeItem> {
-
-    private readonly _onDidChangeTreeData = this._register(new vscode.EventEmitter<DataTreeItem | DataTreeItem[] | void>());
+    private readonly _onDidChangeTreeData = this._register(
+        new vscode.EventEmitter<DataTreeItem | DataTreeItem[] | void>(),
+    );
     public readonly onDidChangeTreeData = this._onDidChangeTreeData.event;
 
     constructor(
         private readonly locationHistory: RemoteLocationHistory,
-        private readonly wslManager: WSLManager
+        private readonly wslManager: WSLManager,
     ) {
         super();
 
-        this._register(vscode.commands.registerCommand('openremotewsl.explorer.addDistro', () => promptInstallNewWSLDistro(wslManager)));
+        this._register(
+            vscode.commands.registerCommand('openremotewsl.explorer.addDistro', () =>
+                promptInstallNewWSLDistro(wslManager),
+            ),
+        );
         this._register(vscode.commands.registerCommand('openremotewsl.explorer.refresh', () => this.refresh()));
-        this._register(vscode.commands.registerCommand('openremotewsl.explorer.emptyWindowInNewWindow', e => this.openRemoteWSLWindow(e, false)));
-        this._register(vscode.commands.registerCommand('openremotewsl.explorer.emptyWindowInCurrentWindow', e => this.openRemoteWSLWindow(e, true)));
-        this._register(vscode.commands.registerCommand('openremotewsl.explorer.reopenFolderInNewWindow', e => this.openRemoteWSLocationWindow(e, false)));
-        this._register(vscode.commands.registerCommand('openremotewsl.explorer.reopenFolderInCurrentWindow', e => this.openRemoteWSLocationWindow(e, true)));
-        this._register(vscode.commands.registerCommand('openremotewsl.explorer.deleteFolderHistoryItem', e => this.deleteDistroLocation(e)));
-        this._register(vscode.commands.registerCommand('openremotewsl.explorer.setDefaultDistro', e => this.setDefaultDistro(e)));
-        this._register(vscode.commands.registerCommand('openremotewsl.explorer.deleteDistro', e => this.deleteDistro(e)));
+        this._register(
+            vscode.commands.registerCommand('openremotewsl.explorer.emptyWindowInNewWindow', (e) =>
+                this.openRemoteWSLWindow(e, false),
+            ),
+        );
+        this._register(
+            vscode.commands.registerCommand('openremotewsl.explorer.emptyWindowInCurrentWindow', (e) =>
+                this.openRemoteWSLWindow(e, true),
+            ),
+        );
+        this._register(
+            vscode.commands.registerCommand('openremotewsl.explorer.reopenFolderInNewWindow', (e) =>
+                this.openRemoteWSLocationWindow(e, false),
+            ),
+        );
+        this._register(
+            vscode.commands.registerCommand('openremotewsl.explorer.reopenFolderInCurrentWindow', (e) =>
+                this.openRemoteWSLocationWindow(e, true),
+            ),
+        );
+        this._register(
+            vscode.commands.registerCommand('openremotewsl.explorer.deleteFolderHistoryItem', (e) =>
+                this.deleteDistroLocation(e),
+            ),
+        );
+        this._register(
+            vscode.commands.registerCommand('openremotewsl.explorer.setDefaultDistro', (e) => this.setDefaultDistro(e)),
+        );
+        this._register(
+            vscode.commands.registerCommand('openremotewsl.explorer.deleteDistro', (e) => this.deleteDistro(e)),
+        );
     }
 
     getTreeItem(element: DataTreeItem): vscode.TreeItem {
@@ -58,7 +91,9 @@ export class DistroTreeDataProvider extends Disposable implements vscode.TreeDat
 
         const treeItem = new vscode.TreeItem(element.name);
         treeItem.description = element.isDefault ? 'default distro' : undefined;
-        treeItem.collapsibleState = element.locations.length ? vscode.TreeItemCollapsibleState.Collapsed : vscode.TreeItemCollapsibleState.None;
+        treeItem.collapsibleState = element.locations.length
+            ? vscode.TreeItemCollapsibleState.Collapsed
+            : vscode.TreeItemCollapsibleState.None;
         treeItem.iconPath = new vscode.ThemeIcon('vm');
         treeItem.contextValue = 'openremotewsl.explorer.distro';
         return treeItem;
@@ -67,10 +102,12 @@ export class DistroTreeDataProvider extends Disposable implements vscode.TreeDat
     async getChildren(element?: DistroItem): Promise<DataTreeItem[]> {
         if (!element) {
             const distros = await this.wslManager.listDistros();
-            return distros.map(distro => new DistroItem(distro.name, distro.isDefault, this.locationHistory.getHistory(distro.name)));
+            return distros.map(
+                (distro) => new DistroItem(distro.name, distro.isDefault, this.locationHistory.getHistory(distro.name)),
+            );
         }
         if (element instanceof DistroItem) {
-            return element.locations.map(location => new DistroLocationItem(location, element.name));
+            return element.locations.map((location) => new DistroLocationItem(location, element.name));
         }
         return [];
     }

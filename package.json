@@ -13,7 +13,7 @@
   },
   "icon": "resources/icon.png",
   "engines": {
-    "vscode": "^1.70.2"
+    "vscode": "^1.145.0"
   },
   "extensionKind": [
     "ui"
@@ -279,24 +279,32 @@
     }
   },
   "scripts": {
-    "postinstall": "bun update-dts",
-    "vscode:prepublish": "webpack --mode production",
-    "webpack": "webpack --mode development",
-    "compile": "tsc -b",
-    "watch": "tsc -b -w",
-    "package": "bunx vsce package",
-    "update-dts": "bunx vscode-dts dev && bunx vscode-dts main"
+    "postinstall": "bun run update-dts",
+    "clean": "node -e \"require('node:fs').rmSync('out',{recursive:true,force:true})\"",
+    "bundle": "bun build src/extension.ts --outdir out --target node --format cjs --external vscode",
+    "build": "bun run bundle --sourcemap=linked",
+    "watch": "bun run bundle --sourcemap=linked --watch --no-clear-screen",
+    "vscode:prepublish": "bun run clean && bun run bundle --minify",
+    "verify:bundle": "node scripts/verify-bundle.cjs",
+    "typecheck": "bun check",
+    "lint": "eslint src",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
+    "package": "vsce package --no-dependencies",
+    "update-dts": "dts dev 1.145.0 && dts 1.145.0"
   },
   "devDependencies": {
-    "@types/node": "^16.17.1",
-    "@types/webpack": "^5.28.2",
-    "@typescript-eslint/eslint-plugin": "^6.5.0",
-    "@typescript-eslint/parser": "^6.5.0",
-    "eslint": "^8.48.0",
-    "eslint-plugin-jsdoc": "^46.5.1",
-    "ts-loader": "^9.4.4",
-    "typescript": "^5.2.2",
-    "webpack": "^5.88.2",
-    "webpack-cli": "^5.1.4"
+    "@types/node": "^24",
+    "@vscode/dts": "^0.4.1",
+    "@vscode/vsce": "^4",
+    "eslint": "^10",
+    "eslint-plugin-jsdoc": "^65",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.18"
+    }
   }
 }

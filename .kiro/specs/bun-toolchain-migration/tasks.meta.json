@@ -1,0 +1,540 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Write the Bundle_Verifier and its example tests": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445557853
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549151580
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549171234
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549327118
+      }
+    ],
+    "1.2 Add the Bun bundle scripts and the Node-based clean script": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445558811
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549152062
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549336148
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549378754
+      }
+    ],
+    "1.3 Rewire the F5 development loop": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445559929
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549152554
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549389278
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797550218221
+      }
+    ],
+    "1.5 Ask the user to verify F5 and breakpoints in Kiro": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445561703
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549153494
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797550411140
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797607201699
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797607547694
+      }
+    ],
+    "2. Checkpoint: the Bun bundle builds, loads and is debuggable": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445565384
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549153889
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797607710307
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797607753733
+      }
+    ],
+    "3.2 Replace tsc with bun check": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445568877
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549154995
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797607946069
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608025318
+      }
+    ],
+    "4. Checkpoint: type checks pass on Kiro's API and Node 24 types": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445570031
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549155609
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608031497
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608065637
+      }
+    ],
+    "5.1 Install the new lint toolchain": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445571134
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549156158
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608075582
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608335938
+      }
+    ],
+    "5.2 Write the flat config and remove the legacy config": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445573659
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549156740
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608347363
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608433113
+      }
+    ],
+    "7.2 Apply formatting in a dedicated commit": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445735602
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549158673
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608818580
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608914359
+      }
+    ],
+    "8.1 Switch the packager to the scoped package": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445736616
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549159116
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608924585
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608991307
+      }
+    ],
+    "8.2 Verify VSIX contents and record the manual Kiro install check": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445737425
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549159548
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609002404
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609081353
+      }
+    ],
+    "9.1 Rewrite the release setup and check steps": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445738440
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549160035
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609108113
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609209710
+      }
+    ],
+    "9.2 Create the pull request workflow": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445739697
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549160557
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609115847
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609211024
+      }
+    ],
+    "9.3 Run the shared check sequence from a clean install": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445740430
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549161129
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609221716
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609303943
+      }
+    ],
+    "10.1 Audit and update the final dependency set": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445741122
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549161580
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609315961
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609422903
+      }
+    ],
+    "10.2 Rewrite the steering doc for the new toolchain": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445742505
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549162004
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609434494
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609529974
+      }
+    ],
+    "11. Final checkpoint: complete verification": [
+      {
+        "executionId": "8df49aef-366a-4d7f-a0f9-9aae9a6b51a6",
+        "chatSessionId": "sess_b4adf3ce-33d3-4f2b-9952-6a4a66c30f55",
+        "timestamp": 1797445743595
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549162504
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609673481
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609840472
+      }
+    ],
+    "1.4 Remove webpack from dependencies and config": [
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549153061
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549394386
+      },
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797550218720
+      }
+    ],
+    "3.1 Pin Node and the Kiro engine and API types": [
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549154344
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797607765839
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797607935491
+      }
+    ],
+    "5.3 Add the lint script and get it clean": [
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549157198
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608441010
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608485364
+      }
+    ],
+    "6. Checkpoint: ESLint 10 runs on Node with zero errors": [
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549157640
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608492158
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608518490
+      }
+    ],
+    "7.1 Configure the formatter": [
+      {
+        "executionId": "dd907a93-4c92-46fc-a008-d0a1311a6a53",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797549158096
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608526757
+      },
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608805955
+      }
+    ],
+    "1. Replace webpack with the Bun bundler": [
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797607548028
+      }
+    ],
+    "3. Target Kiro and type check with bun check": [
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608025610
+      }
+    ],
+    "5. Migrate to ESLint 10 with the TypeScript 6 compiler API": [
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608485620
+      }
+    ],
+    "7. Add bun fmt and format the repository": [
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797608914749
+      }
+    ],
+    "8. Package with @vscode/vsce": [
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609081605
+      }
+    ],
+    "9. Enforce checks in the release and pull request workflows": [
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609304168
+      }
+    ],
+    "10. Finish dependency health and steering documentation": [
+      {
+        "executionId": "28cded99-b038-44fa-a389-6e0643d939ae",
+        "chatSessionId": "sess_451c837c-13c0-43ae-a542-1067947e958c",
+        "timestamp": 1797609530195
+      }
+    ]
+  }
+}

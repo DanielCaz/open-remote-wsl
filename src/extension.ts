@@ -17,7 +17,9 @@ export async function activate(context: vscode.ExtensionContext) {
 
     const wslManager = new WSLManager(logger);
     const remoteWSLResolver = new RemoteWSLResolver(wslManager, logger);
-    context.subscriptions.push(vscode.workspace.registerRemoteAuthorityResolver(REMOTE_WSL_AUTHORITY, remoteWSLResolver));
+    context.subscriptions.push(
+        vscode.workspace.registerRemoteAuthorityResolver(REMOTE_WSL_AUTHORITY, remoteWSLResolver),
+    );
     context.subscriptions.push(remoteWSLResolver);
 
     const locationHistory = new RemoteLocationHistory(context);
@@ -27,15 +29,32 @@ export async function activate(context: vscode.ExtensionContext) {
     }
 
     const distroTreeDataProvider = new DistroTreeDataProvider(locationHistory, wslManager);
-    context.subscriptions.push(vscode.window.createTreeView('wslTargets', { treeDataProvider: distroTreeDataProvider }));
+    context.subscriptions.push(
+        vscode.window.createTreeView('wslTargets', { treeDataProvider: distroTreeDataProvider }),
+    );
     context.subscriptions.push(distroTreeDataProvider);
 
-    context.subscriptions.push(vscode.commands.registerCommand('openremotewsl.connect', () => promptOpenRemoteWSLWindow(wslManager, true, true)));
-    context.subscriptions.push(vscode.commands.registerCommand('openremotewsl.connectInNewWindow', () => promptOpenRemoteWSLWindow(wslManager, true, false)));
-    context.subscriptions.push(vscode.commands.registerCommand('openremotewsl.connectUsingDistro', () => promptOpenRemoteWSLWindow(wslManager, false, true)));
-    context.subscriptions.push(vscode.commands.registerCommand('openremotewsl.connectUsingDistroInNewWindow', () => promptOpenRemoteWSLWindow(wslManager, false, false)));
+    context.subscriptions.push(
+        vscode.commands.registerCommand('openremotewsl.connect', () =>
+            promptOpenRemoteWSLWindow(wslManager, true, true),
+        ),
+    );
+    context.subscriptions.push(
+        vscode.commands.registerCommand('openremotewsl.connectInNewWindow', () =>
+            promptOpenRemoteWSLWindow(wslManager, true, false),
+        ),
+    );
+    context.subscriptions.push(
+        vscode.commands.registerCommand('openremotewsl.connectUsingDistro', () =>
+            promptOpenRemoteWSLWindow(wslManager, false, true),
+        ),
+    );
+    context.subscriptions.push(
+        vscode.commands.registerCommand('openremotewsl.connectUsingDistroInNewWindow', () =>
+            promptOpenRemoteWSLWindow(wslManager, false, false),
+        ),
+    );
     context.subscriptions.push(vscode.commands.registerCommand('openremotewsl.showLog', () => logger.show()));
 }
 
-export function deactivate() {
-}
+export function deactivate() {}

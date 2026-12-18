@@ -17,8 +17,7 @@ export interface WSLOnlineDistro {
 }
 
 export class WSLManager {
-    constructor(private readonly logger: Log) {
-    }
+    constructor(private readonly logger: Log) {}
 
     async listDistros() {
         const resp = this._runWSLCommand(['--list', '--verbose'], 'utf16le');
@@ -56,7 +55,7 @@ export class WSLManager {
         }
 
         let lines = stdout.split(/\r?\n/);
-        const idx = lines.findIndex(l => /\s*NAME\s+FRIENDLY NAME\s*/.test(l));
+        const idx = lines.findIndex((l) => /\s*NAME\s+FRIENDLY NAME\s*/.test(l));
         lines = lines.slice(idx + 1);
 
         const regex = /(?<name>[\w\.-]+)\s+(?<friendlyName>\w.+\w)/;
@@ -139,7 +138,7 @@ export class WSLManager {
             get onStderrData() {
                 return stderrDataEmitter.event;
             },
-            exitPromise
+            exitPromise,
         };
     }
 }

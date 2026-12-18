@@ -34,9 +34,17 @@ export class ServerInstallError extends Error {
     }
 }
 
-const DEFAULT_DOWNLOAD_URL_TEMPLATE = 'https://github.com/VSCodium/vscodium/releases/download/${version}.${release}/vscodium-reh-${os}-${arch}-${version}.${release}.tar.gz';
+const DEFAULT_DOWNLOAD_URL_TEMPLATE =
+    'https://github.com/VSCodium/vscodium/releases/download/${version}.${release}/vscodium-reh-${os}-${arch}-${version}.${release}.tar.gz';
 
-export async function installCodeServer(wslManager: WSLManager, distroName: string, serverDownloadUrlTemplate: string | undefined, extensionIds: string[], envVariables: string[], logger: Log): Promise<ServerInstallResult> {
+export async function installCodeServer(
+    wslManager: WSLManager,
+    distroName: string,
+    serverDownloadUrlTemplate: string | undefined,
+    extensionIds: string[],
+    envVariables: string[],
+    logger: Log,
+): Promise<ServerInstallResult> {
     const scriptId = crypto.randomBytes(12).toString('hex');
 
     const vscodeServerConfig = await getVSCodeServerConfig();
@@ -50,7 +58,8 @@ export async function installCodeServer(wslManager: WSLManager, distroName: stri
         envVariables,
         serverApplicationName: vscodeServerConfig.serverApplicationName,
         serverDataFolderName: vscodeServerConfig.serverDataFolderName,
-        serverDownloadUrlTemplate: serverDownloadUrlTemplate || vscodeServerConfig.serverDownloadUrlTemplate || DEFAULT_DOWNLOAD_URL_TEMPLATE,
+        serverDownloadUrlTemplate:
+            serverDownloadUrlTemplate || vscodeServerConfig.serverDownloadUrlTemplate || DEFAULT_DOWNLOAD_URL_TEMPLATE,
     };
 
     const installServerScript = generateBashInstallScript(installOptions);
@@ -61,14 +70,14 @@ export async function installCodeServer(wslManager: WSLManager, distroName: stri
 
     const endScriptRegex = new RegExp(`${scriptId}: Server installation script done`, 'm');
     const commandOutput = await Promise.race([
-        resp.exitPromise.then(result => ({ stdout: resp.stdout, stderr: resp.stderr, exitCode: result.exitCode })),
+        resp.exitPromise.then((result) => ({ stdout: resp.stdout, stderr: resp.stderr, exitCode: result.exitCode })),
         new Promise<{ stdout: string; stderr: string; exitCode: number }>((resolve) => {
-            resp.onStdoutData(buffer => {
+            resp.onStdoutData((buffer) => {
                 if (endScriptRegex.test(buffer.toString('utf8'))) {
                     resolve({ stdout: resp.stdout, stderr: resp.stderr, exitCode: 0 });
                 }
             });
-        })
+        }),
     ]);
 
     if (commandOutput.exitCode) {
@@ -83,12 +92,14 @@ export async function installCodeServer(wslManager: WSLManager, distroName: stri
 
     const exitCode = parseInt(resultMap.exitCode, 10);
     if (exitCode !== 0) {
-        throw new ServerInstallError(`Couldn't install vscode server on remote server, install script returned non-zero exit status`);
+        throw new ServerInstallError(
+            `Couldn't install vscode server on remote server, install script returned non-zero exit status`,
+        );
     }
 
     const listeningOn = parseInt(resultMap.listeningOn, 10);
 
-    const remoteEnvVars = Object.fromEntries(Object.entries(resultMap).filter(([key,]) => envVariables.includes(key)));
+    const remoteEnvVars = Object.fromEntries(Object.entries(resultMap).filter(([key]) => envVariables.includes(key)));
 
     return {
         exitCode,
@@ -99,7 +110,7 @@ export async function installCodeServer(wslManager: WSLManager, distroName: stri
         arch: resultMap.arch,
         platform: resultMap.platform,
         tmpDir: resultMap.tmpDir,
-        ...remoteEnvVars
+        ...remoteEnvVars,
     };
 }
 
@@ -129,8 +140,19 @@ function parseServerInstallOutput(str: string, scriptId: string): { [k: string]:
     return resultMap;
 }
 
-function generateBashInstallScript({ id, quality, version, commit, release, extensionIds, envVariables, serverApplicationName, serverDataFolderName, serverDownloadUrlTemplate }: ServerInstallOptions) {
-    const extensions = extensionIds.map(id => '--install-extension ' + id).join(' ');
+function generateBashInstallScript({
+    id,
+    quality,
+    version,
+    commit,
+    release,
+    extensionIds,
+    envVariables,
+    serverApplicationName,
+    serverDataFolderName,
+    serverDownloadUrlTemplate,
+}: ServerInstallOptions) {
+    const extensions = extensionIds.map((id) => '--install-extension ' + id).join(' ');
     return `
 # Server installation script
 
@@ -171,7 +193,7 @@ print_install_results_and_exit() {
     echo "arch==$ARCH=="
     echo "platform==$PLATFORM=="
     echo "tmpDir==$TMP_DIR=="
-    ${envVariables.map(envVar => `echo "${envVar}==$${envVar}=="`).join('\n')}
+    ${envVariables.map((envVar) => `echo "${envVar}==$${envVar}=="`).join('\n')}
     echo "${id}: end"
     exit 0
 }
@@ -330,7 +352,7 @@ if [[ -z $SERVER_RUNNING_PROCESS ]]; then
     echo "arch==$ARCH=="
     echo "platform==$PLATFORM=="
     echo "tmpDir==$TMP_DIR=="
-    ${envVariables.map(envVar => `echo "${envVar}==$${envVar}=="`).join('\n')}
+    ${envVariables.map((envVar) => `echo "${envVar}==$${envVar}=="`).join('\n')}
     echo "${id}: end"
 
     echo "${id}: Server installation script done"

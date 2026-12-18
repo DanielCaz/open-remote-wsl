@@ -27,7 +27,7 @@ export class RemoteLocationHistory {
 
     async removeLocation(host: string, path: string) {
         let hostLocations = this.remoteLocationHistory[host] || [];
-        hostLocations = hostLocations.filter(l => l !== path);
+        hostLocations = hostLocations.filter((l) => l !== path);
         this.remoteLocationHistory[host] = hostLocations;
 
         await this.context.globalState.update(RemoteLocationHistory.STORAGE_KEY, this.remoteLocationHistory);
@@ -36,7 +36,12 @@ export class RemoteLocationHistory {
 
 export function getRemoteWorkspaceLocationData(): [string, string] | undefined {
     let location = vscode.workspace.workspaceFile;
-    if (location && location.scheme === 'vscode-remote' && location.authority.startsWith(REMOTE_WSL_AUTHORITY) && location.path.endsWith('.code-workspace')) {
+    if (
+        location &&
+        location.scheme === 'vscode-remote' &&
+        location.authority.startsWith(REMOTE_WSL_AUTHORITY) &&
+        location.path.endsWith('.code-workspace')
+    ) {
         const [, distroName] = location.authority.split('+');
         return [distroName, location.path];
     }

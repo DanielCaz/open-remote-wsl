@@ -4,7 +4,7 @@ class WSLTerminal {
     static NAME = 'WSL';
 
     private getTerminal() {
-        const wslTerminal = vscode.window.terminals.find(t => t.name === WSLTerminal.NAME);
+        const wslTerminal = vscode.window.terminals.find((t) => t.name === WSLTerminal.NAME);
         if (wslTerminal) {
             return wslTerminal;
         }
