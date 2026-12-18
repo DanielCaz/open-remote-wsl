@@ -12,6 +12,7 @@ out/**/*.map
 .node-version
 .prettierrc.json
 .prettierignore
+cspell.json
 eslint.config.mjs
 tsconfig.json
 bun.lock
