@@ -17,7 +17,7 @@ resources/               # Extension icon
 docs/images/             # README images
 out/                     # Build output (git-ignored)
 package.json             # Extension manifest: commands, menus, views, configuration, activation events
-webpack.config.js        # Bundles src/extension.ts -> out/extension.js
+scripts/verify-bundle.cjs  # Smoke test: loads out/extension.js under Node with a stubbed vscode module
 vscode*.d.ts             # Generated VS Code typings (git-ignored)
 ```
 

@@ -6,23 +6,42 @@ on:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
 
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
 
       - name: Install dependencies
         run: |
           bun ci
 
+      - name: Check formatting
+        run: bun run format:check
+
+      - name: Type check
+        run: bun run typecheck
+
+      - name: Lint
+        run: bun run lint
+
       - name: Package extension
         id: package_vsix
         run: |
-          bun package
+          bun run package
           echo ::set-output name=vsix_path::$(ls *.vsix)
 
           version=$(jq --raw-output '.version' package.json)
           echo ::set-output name=version::$version
+
+      - name: Verify bundle
+        run: bun run verify:bundle
 
       - name: Ensure new version
         run: |

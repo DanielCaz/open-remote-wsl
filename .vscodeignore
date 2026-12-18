@@ -8,13 +8,14 @@ build/**
 docs/**
 out/**/*.map
 .gitignore
+.gitpod.yml
 .node-version
 .prettierrc.json
 .prettierignore
+eslint.config.mjs
 tsconfig.json
 bun.lock
-eslint.config.mjs
-.gitpod.yml
 package.insiders.json
 vscode.d.ts
 vscode.proposed.*.d.ts
+*.vsix

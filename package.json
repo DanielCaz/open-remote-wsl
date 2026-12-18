@@ -290,15 +290,21 @@
     "lint": "eslint src",
     "format": "bun fmt",
     "format:check": "bun fmt --check",
-    "package": "bunx vsce package",
+    "package": "vsce package --no-dependencies",
     "update-dts": "dts dev 1.145.0 && dts 1.145.0"
   },
   "devDependencies": {
     "@types/node": "^24",
     "@vscode/dts": "^0.4.1",
+    "@vscode/vsce": "^4",
     "eslint": "^10",
     "eslint-plugin-jsdoc": "^65",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.18"
+    }
   }
 }
