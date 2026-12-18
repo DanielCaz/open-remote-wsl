@@ -1,23 +1,23 @@
 export function timeout(millis: number): Promise<void> {
-	return new Promise((resolve) => setTimeout(resolve, millis));
+    return new Promise((resolve) => setTimeout(resolve, millis));
 }
 
 export interface ITask<T> {
-	(): T;
+    (): T;
 }
 
 export async function retry<T>(task: ITask<Promise<T>>, delay: number, retries: number): Promise<T> {
-	let lastError: Error | undefined;
+    let lastError: Error | undefined;
 
-	for (let i = 0; i < retries; i++) {
-		try {
-			return await task();
-		} catch (error) {
-			lastError = error;
+    for (let i = 0; i < retries; i++) {
+        try {
+            return await task();
+        } catch (error) {
+            lastError = error;
 
-			await timeout(delay);
-		}
-	}
+            await timeout(delay);
+        }
+    }
 
-	throw lastError;
+    throw lastError;
 }

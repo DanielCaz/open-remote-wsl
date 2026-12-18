@@ -16,7 +16,7 @@ class Tunnel implements vscode.Tunnel {
 
     constructor(
         readonly remoteAddress: { port: number; host: string },
-        readonly localAddress: { port: number; host: string }
+        readonly localAddress: { port: number; host: string },
     ) {
         // If ipv6 localhost 0:0:0:0:0:0:0:1 or [::1] replace with localhost
         if (localAddress.host !== 'localhost' && localAddress.host !== '127.0.0.1') {
@@ -30,14 +30,12 @@ class Tunnel implements vscode.Tunnel {
 }
 
 export class RemoteWSLResolver implements vscode.RemoteAuthorityResolver, vscode.Disposable {
-
     private labelFormatterDisposable: vscode.Disposable | undefined;
 
     constructor(
         private readonly wslManager: WSLManager,
-        private readonly logger: Log
-    ) {
-    }
+        private readonly logger: Log,
+    ) {}
 
     resolve(authority: string, context: vscode.RemoteAuthorityResolverContext): Thenable<vscode.ResolverResult> {
         const [type, distroName] = authority.split('+');
@@ -52,62 +50,80 @@ export class RemoteWSLResolver implements vscode.RemoteAuthorityResolver, vscode
         const remoteSSHconfig = vscode.workspace.getConfiguration('remote.WSL');
         const serverDownloadUrlTemplate = remoteSSHconfig.get<string>('serverDownloadUrlTemplate');
 
-        return vscode.window.withProgress({
-            title: `Setting up WSL Distro: ${distroName}`,
-            location: vscode.ProgressLocation.Notification,
-            cancellable: false
-        }, async () => {
-            try {
-                const installResult = await installCodeServer(this.wslManager, distroName, serverDownloadUrlTemplate, [], [], this.logger);
+        return vscode.window.withProgress(
+            {
+                title: `Setting up WSL Distro: ${distroName}`,
+                location: vscode.ProgressLocation.Notification,
+                cancellable: false,
+            },
+            async () => {
+                try {
+                    const installResult = await installCodeServer(
+                        this.wslManager,
+                        distroName,
+                        serverDownloadUrlTemplate,
+                        [],
+                        [],
+                        this.logger,
+                    );
 
-                this.labelFormatterDisposable?.dispose();
-                this.labelFormatterDisposable = vscode.workspace.registerResourceLabelFormatter({
-                    scheme: 'vscode-remote',
-                    authority: `${REMOTE_WSL_AUTHORITY}+*`,
-                    formatting: {
-                        label: '${path}',
-                        separator: '/',
-                        tildify: true,
-                        workspaceSuffix: `WSL: ${distroName}`,
-                        workspaceTooltip: `Running in ${distroName}`
+                    this.labelFormatterDisposable?.dispose();
+                    this.labelFormatterDisposable = vscode.workspace.registerResourceLabelFormatter({
+                        scheme: 'vscode-remote',
+                        authority: `${REMOTE_WSL_AUTHORITY}+*`,
+                        formatting: {
+                            label: '${path}',
+                            separator: '/',
+                            tildify: true,
+                            workspaceSuffix: `WSL: ${distroName}`,
+                            workspaceTooltip: `Running in ${distroName}`,
+                        },
+                    });
+
+                    return new vscode.ResolvedAuthority(
+                        '127.0.0.1',
+                        installResult.listeningOn,
+                        installResult.connectionToken,
+                    );
+                } catch (e: unknown) {
+                    this.logger.error(`Error resolving authority`, e);
+
+                    // Initial connection
+                    if (context.resolveAttempt === 1) {
+                        this.logger.show();
+
+                        const closeRemote = 'Close Remote';
+                        const retry = 'Retry';
+                        const result = await vscode.window.showErrorMessage(
+                            `Could not establish connection to WSL distro "${distroName}"`,
+                            { modal: true },
+                            closeRemote,
+                            retry,
+                        );
+                        if (result === closeRemote) {
+                            await vscode.commands.executeCommand('workbench.action.remote.close');
+                        } else if (result === retry) {
+                            await vscode.commands.executeCommand('workbench.action.reloadWindow');
+                        }
                     }
-                });
 
-                return new vscode.ResolvedAuthority('127.0.0.1', installResult.listeningOn, installResult.connectionToken);
-            } catch (e: unknown) {
-                this.logger.error(`Error resolving authority`, e);
-
-                // Initial connection
-                if (context.resolveAttempt === 1) {
-                    this.logger.show();
-
-                    const closeRemote = 'Close Remote';
-                    const retry = 'Retry';
-                    const result = await vscode.window.showErrorMessage(`Could not establish connection to WSL distro "${distroName}"`, { modal: true }, closeRemote, retry);
-                    if (result === closeRemote) {
-                        await vscode.commands.executeCommand('workbench.action.remote.close');
-                    } else if (result === retry) {
-                        await vscode.commands.executeCommand('workbench.action.reloadWindow');
+                    if (e instanceof ServerInstallError || !(e instanceof Error)) {
+                        throw vscode.RemoteAuthorityResolverError.NotAvailable(
+                            e instanceof Error ? e.message : String(e),
+                        );
+                    } else {
+                        throw vscode.RemoteAuthorityResolverError.TemporarilyNotAvailable(e.message);
                     }
                 }
-
-                if (e instanceof ServerInstallError || !(e instanceof Error)) {
-                    throw vscode.RemoteAuthorityResolverError.NotAvailable(e instanceof Error ? e.message : String(e));
-                } else {
-                    throw vscode.RemoteAuthorityResolverError.TemporarilyNotAvailable(e.message);
-                }
-            }
-        });
+            },
+        );
     }
 
     async tunnelFactory(tunnelOptions: vscode.TunnelOptions) {
-        return new Tunnel(
-            tunnelOptions.remoteAddress,
-            {
-                host: tunnelOptions.remoteAddress.host,
-                port: tunnelOptions.localAddressPort ?? tunnelOptions.remoteAddress.port
-            }
-        );
+        return new Tunnel(tunnelOptions.remoteAddress, {
+            host: tunnelOptions.remoteAddress.host,
+            port: tunnelOptions.localAddressPort ?? tunnelOptions.remoteAddress.port,
+        });
     }
 
     dispose() {

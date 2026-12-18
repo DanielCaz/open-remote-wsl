@@ -15,8 +15,8 @@ export default defineConfig([
         plugins: { '@typescript-eslint': tseslint.plugin, jsdoc },
         rules: {
             'constructor-super': 'warn',
-            'curly': 'warn',
-            'eqeqeq': 'warn',
+            curly: 'warn',
+            eqeqeq: 'warn',
             // Deprecated in ESLint 10 but still runs.
             'no-buffer-constructor': 'warn',
             'no-caller': 'warn',
