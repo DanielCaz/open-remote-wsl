@@ -24,7 +24,7 @@ vscode*.d.ts             # Generated VS Code typings (git-ignored)
 ## Conventions
 
 - All command IDs use the `openremotewsl.` prefix. Tree-view commands use `openremotewsl.explorer.*`. Contributed commands use the category `Remote-WSL`.
-- Adding a command means updating three places: `contributes.commands` in `package.json`, `activationEvents` if it is user-invocable, and `registerCommand` in `src/extension.ts`. Hide internal commands from the palette with a `"when": "false"` entry in `menus.commandPalette`.
+- Adding a command means updating two places: `contributes.commands` in `package.json` and `registerCommand` in `src/extension.ts`. Do not add `onCommand:` or `onView:` activation events; VS Code generates them from `contributes`. `activationEvents` holds only `onResolveRemoteAuthority:wsl`, which VS Code cannot infer. Hide internal commands from the palette with a `"when": "false"` entry in `menus.commandPalette`.
 - Gate UI contributions with `"when": "(isWindows && !isWeb)"`.
 - Push every disposable into `context.subscriptions`. Classes that own resources extend the abstract `Disposable` in `common/disposable.ts` (use `_register`), as `DistroTreeDataProvider` does.
 - Log through the shared `Log` instance (`common/logger.ts`), not `console`. It backs the `Remote-WSL: Show Log` command.
