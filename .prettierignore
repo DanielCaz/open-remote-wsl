@@ -1,0 +1,7 @@
+out/
+node_modules/
+.kiro/
+bun.lock
+vscode.d.ts
+vscode.proposed.*.d.ts
+*.vsix

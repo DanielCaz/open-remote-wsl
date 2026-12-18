@@ -1,18 +1,67 @@
 {
-	"version": "2.0.0",
-	"tasks": [
-		{
-			"type": "npm",
-			"script": "watch",
-			"problemMatcher": "$tsc-watch",
-			"isBackground": true,
-			"presentation": {
-				"reveal": "never"
-			},
-			"group": {
-				"kind": "build",
-				"isDefault": true
-			}
-		}
-	]
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "bun run build",
+      "presentation": {
+        "reveal": "silent"
+      },
+      "problemMatcher": {
+        "owner": "bun-build",
+        "fileLocation": "absolute",
+        "pattern": [
+          {
+            "regexp": "^error: (.*)$",
+            "message": 1
+          },
+          {
+            "regexp": "^\\s+at (.+):(\\d+):(\\d+)$",
+            "file": 1,
+            "line": 2,
+            "column": 3
+          }
+        ]
+      }
+    },
+    {
+      "label": "watch",
+      "type": "shell",
+      "command": "bun run watch",
+      "isBackground": true,
+      "dependsOn": ["build"],
+      "presentation": {
+        "reveal": "never"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": {
+        "owner": "bun-build",
+        "fileLocation": "absolute",
+        "pattern": [
+          {
+            "regexp": "^error: (.*)$",
+            "message": 1
+          },
+          {
+            "regexp": "^\\s+at (.+):(\\d+):(\\d+)$",
+            "file": 1,
+            "line": 2,
+            "column": 3
+          }
+        ],
+        // Bun prints no line when a rebuild starts, so watch only signals
+        // readiness once: active on start, idle after its first build.
+        // "(?!)" never matches, so rebuilds never mark the task busy again.
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "(?!)",
+          "endsPattern": "^(Bundled \\d+ modules|error: )"
+        }
+      }
+    }
+  ]
 }

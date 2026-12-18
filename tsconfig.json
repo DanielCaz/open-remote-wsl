@@ -22,11 +22,12 @@
       "ES2020.Symbol.WellKnown",
       "ES2020.Intl"
     ],
-    "module": "commonjs",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "noEmit": true,
+    "isolatedModules": true,
     "strict": true,
-    "rootDir": "./src",
-    "outDir": "./out",
-    "sourceMap": true,
     "exactOptionalPropertyTypes": false,
     "useUnknownInCatchVariables": false,
     "alwaysStrict": true,
@@ -38,5 +39,5 @@
     "forceConsistentCasingInFileNames": true,
     "esModuleInterop": true
   },
-  "exclude": ["node_modules", ".vscode-test"]
+  "include": ["src", "vscode.d.ts", "vscode.proposed.*.d.ts"]
 }
