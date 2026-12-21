@@ -73,6 +73,8 @@ jobs:
 
   release:
     needs: build
+    # Publish only from main, even if the workflow is dispatched from another branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
