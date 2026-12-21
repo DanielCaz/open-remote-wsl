@@ -50,7 +50,7 @@ The extension uses proposed VS Code APIs, which editors turn off by default. To 
    ```jsonc
    {
      // ...
-     "enable-proposed-api": ["DaniDanDev.open-remote-wsl"],
+     "enable-proposed-api": ["danidandev.open-remote-wsl"],
    }
    ```
 
@@ -139,7 +139,7 @@ The server shuts down on its own after the last window disconnects. Old server v
 
 Run **Remote-WSL: Show Log** first. It records every `wsl.exe` command and the output of the setup script.
 
-- **Commands fail with "command not found", or the connection never starts:** the proposed APIs probably aren't enabled. Check that `argv.json` lists `DaniDanDev.open-remote-wsl`, then restart the editor fully. Closing the window isn't enough.
+- **Commands fail with "command not found", or the connection never starts:** the proposed APIs probably aren't enabled. Check that `argv.json` lists `danidandev.open-remote-wsl`, then restart the editor fully. Closing the window isn't enough.
 - **"Error downloading server":** the distro can't reach the download URL. Check the distro's network and proxy settings. In VS Code, set `remote.WSL.serverDownloadUrlTemplate` as shown in [VS Code users](#vs-code-users).
 - **"Error no tool to download server binary":** install `wget` or `curl` in the distro, for example `sudo apt install wget`.
 - **"Error server did not start successfully":** the server log is at `~/<server folder>/.<commit>.log` in the distro. Deleting `~/<server folder>/bin/<commit>` forces a fresh download on the next connection.
