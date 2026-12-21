@@ -2,8 +2,8 @@
   "name": "open-remote-wsl",
   "displayName": "Open Remote - WSL",
   "description": "Open any folder in the Windows Subsystem for Linux (WSL).",
-  "version": "0.0.5",
-  "publisher": "DanielCaz",
+  "version": "0.1.0",
+  "publisher": "DaniDanDev",
   "repository": {
     "type": "git",
     "url": "https://github.com/DanielCaz/open-remote-wsl.git"

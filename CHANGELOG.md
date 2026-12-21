@@ -1,7 +1,3 @@
-## 0.0.4
+## 0.1.0
 
-- Fix port forwarding
-
-## 0.0.1
-
-- Initial release
+- Initial test release
