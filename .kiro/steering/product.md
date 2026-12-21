@@ -8,4 +8,4 @@ Open Remote - WSL (`open-remote-wsl`, publisher `DaniDanDev`, so the extension I
 - Uses proposed VS Code APIs (`resolvers`, `contribViewsRemote`). Users must enable the extension in `argv.json` via `enable-proposed-api` in every editor. VSCodium pre-enables these APIs only for the upstream ID `jeanp413.open-remote-wsl`, so it needs the entry too.
 - Server download URL: the `remote.WSL.serverDownloadUrlTemplate` setting, then the editor's `product.json` `serverDownloadUrlTemplate`, then a VSCodium GitHub releases URL. Kiro and VSCodium ship a template. VS Code does not, so VS Code users must set the setting.
 - UI: "Remote-WSL" commands in the command palette and remote indicator menu, plus a "WSL Targets" tree view that lists distros and recent folders.
-- Setting: `remote.WSL.serverDownloadUrlTemplate` customizes where the server is downloaded from (variables: `${quality}`, `${version}`, `${commit}`, `${arch}`, `${release}`).
+- Setting: `remote.WSL.serverDownloadUrlTemplate` customizes where the server is downloaded from (variables: `${quality}`, `${version}`, `${commit}`, `${os}`, `${arch}`, `${release}`).
