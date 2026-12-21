@@ -7,6 +7,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
 
@@ -35,10 +37,10 @@ jobs:
         id: package_vsix
         run: |
           bun run package
-          echo ::set-output name=vsix_path::$(ls *.vsix)
+          echo "vsix_path=$(ls *.vsix)" >> "$GITHUB_OUTPUT"
 
           version=$(jq --raw-output '.version' package.json)
-          echo ::set-output name=version::$version
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Verify bundle
         run: bun run verify:bundle
@@ -51,7 +53,7 @@ jobs:
           fi
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.package_vsix.outputs.version }}
           token: ${{ secrets.GITHUB_TOKEN }}
